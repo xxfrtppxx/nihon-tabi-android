@@ -68,7 +68,7 @@ class TokenAuthenticator @Inject constructor(
             if (!resp.isSuccessful) return null
             val text = resp.body?.string() ?: return null
             val parsed = json.decodeFromString(
-                com.nihontabi.android.core.network.dto.AuthResponse.serializer(),
+                com.nihontabi.android.core.network.dto.RefreshResponse.serializer(),
                 text,
             )
             tokenStore.setTokens(AuthTokens(parsed.accessToken, parsed.refreshToken))
