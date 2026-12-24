@@ -28,6 +28,13 @@ data class UserDto(
     val avatarUrl: String? = null,
 )
 
+/** `/auth/refresh` returns only a new token pair, with no `user`. */
+@Serializable
+data class RefreshResponse(
+    val accessToken: String,
+    val refreshToken: String,
+)
+
 @Serializable
 data class AuthResponse(
     val user: UserDto,
